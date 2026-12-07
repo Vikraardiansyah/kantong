@@ -8,7 +8,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
 import androidx.compose.ui.Modifier
-import io.github.vikraardiansyah.kantong.ui.ExpenseScreen
+import io.github.vikraardiansyah.kantong.ui.KantongNavHost
 import io.github.vikraardiansyah.kantong.ui.theme.KantongTheme
 
 class MainActivity : ComponentActivity() {
@@ -18,7 +18,7 @@ class MainActivity : ComponentActivity() {
         setContent {
             KantongTheme {
                 Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    ExpenseScreen(modifier = Modifier.padding(innerPadding))
+                    KantongNavHost(modifier = Modifier.padding(innerPadding))
                 }
             }
         }
