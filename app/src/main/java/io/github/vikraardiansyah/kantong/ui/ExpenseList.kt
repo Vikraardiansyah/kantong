@@ -8,6 +8,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import io.github.vikraardiansyah.kantong.Category
 import io.github.vikraardiansyah.kantong.Expense
 import io.github.vikraardiansyah.kantong.ui.theme.KantongTheme
 
@@ -28,11 +29,11 @@ fun ExpenseList(expenses: List<Expense>, onDelete: (Int) -> Unit, modifier: Modi
 @Composable
 private fun ExpenseListPreview() {
     val sample = listOf(
-        Expense(1, "Nasi goreng", "Food", 25_000),
-        Expense(2, "Nasi uduk", "Food", 10_000),
-        Expense(3, "Nasi padang", "Food", 35_000),
-        Expense(4, "Gojek", "Transport", 15_000),
-        Expense(5, "Train", "Transport", 5_000),
+        Expense(1, "Nasi goreng", Category.FOOD, 25_000),
+        Expense(2, "Nasi uduk", Category.FOOD, 10_000),
+        Expense(3, "Nasi padang", Category.FOOD, 35_000),
+        Expense(4, "Gojek", Category.TRANSPORT, 15_000),
+        Expense(5, "Train", Category.TRANSPORT, 5_000),
     )
     KantongTheme {
         ExpenseList(sample, {})

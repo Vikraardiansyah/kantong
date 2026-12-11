@@ -1,5 +1,6 @@
 package io.github.vikraardiansyah.kantong.data
 
+import io.github.vikraardiansyah.kantong.Category
 import io.github.vikraardiansyah.kantong.Expense
 
 class InMemoryExpenseRepository : ExpenseRepository {
@@ -8,7 +9,7 @@ class InMemoryExpenseRepository : ExpenseRepository {
 
     override fun getAll(): List<Expense> = expenses
 
-    override fun add(name: String, category: String, amount: Long) {
+    override fun add(name: String, category: Category, amount: Long) {
         expenses = expenses + Expense(nextId, name, category, amount)
         nextId++
     }

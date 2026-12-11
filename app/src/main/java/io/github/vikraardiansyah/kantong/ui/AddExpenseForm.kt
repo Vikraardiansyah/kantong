@@ -1,8 +1,11 @@
 package io.github.vikraardiansyah.kantong.ui
 
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.Button
+import androidx.compose.material3.FilterChip
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -13,27 +16,33 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.dp
+import io.github.vikraardiansyah.kantong.Category
 import io.github.vikraardiansyah.kantong.ui.theme.KantongTheme
 
 @Composable
 fun AddExpenseForm(
-    onSave: (name: String, category: String, amount: Long) -> Unit,
+    onSave: (name: String, category: Category, amount: Long) -> Unit,
     modifier: Modifier = Modifier
 ) {
     var name by rememberSaveable { mutableStateOf("") }
-    var category by rememberSaveable { mutableStateOf("") }
+    var category by rememberSaveable { mutableStateOf<Category?>(null) }
     var amountText by rememberSaveable { mutableStateOf("") }
     val isAmountInvalid = amountText.isNotBlank() && (amountText.toLongOrNull() ?: 0) <= 0
     val isValid =
-        name.isNotBlank() && category.isNotBlank() && amountText.isNotBlank() && !isAmountInvalid
+        name.isNotBlank() && category != null && amountText.isNotBlank() && !isAmountInvalid
 
     Column(modifier = modifier) {
         OutlinedTextField(label = { Text("Name") }, value = name, onValueChange = { name = it })
-        OutlinedTextField(
-            label = { Text("Category") },
-            value = category,
-            onValueChange = { category = it }
-        )
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            Category.entries.forEach {
+                FilterChip(
+                    selected = it == category,
+                    onClick = { category = it },
+                    label = { Text(it.label) },
+                )
+            }
+        }
         OutlinedTextField(
             value = amountText,
             onValueChange = { amountText = it },
@@ -43,9 +52,9 @@ fun AddExpenseForm(
         )
         Button(onClick = {
             amountText.toLongOrNull()?.let {
-                onSave(name, category, it)
+                category?.let { selected -> onSave(name, selected, it) }
                 name = ""
-                category = ""
+                category = null
                 amountText = ""
             }
         }, enabled = isValid) {

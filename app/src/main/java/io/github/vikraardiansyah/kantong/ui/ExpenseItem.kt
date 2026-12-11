@@ -13,6 +13,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import io.github.vikraardiansyah.kantong.Category
 import io.github.vikraardiansyah.kantong.Expense
 import io.github.vikraardiansyah.kantong.toRupiah
 import io.github.vikraardiansyah.kantong.ui.theme.KantongTheme
@@ -27,7 +28,7 @@ fun ExpenseItem(expense: Expense, onDelete: () -> Unit, modifier: Modifier = Mod
     ) {
         Column(modifier = Modifier.weight(1f)) {
             Text(expense.name, fontWeight = FontWeight.Bold)
-            Text(expense.category, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Text(expense.category.label, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
         Text(expense.amount.toRupiah())
         TextButton(onClick = onDelete) { Text("Delete") }
@@ -38,6 +39,6 @@ fun ExpenseItem(expense: Expense, onDelete: () -> Unit, modifier: Modifier = Mod
 @Composable
 private fun ExpenseItemPreview() {
     KantongTheme {
-        ExpenseItem(Expense(1, "Nasi goreng", "Food", 25_000), {})
+        ExpenseItem(Expense(1, "Nasi goreng", Category.FOOD, 25_000), {})
     }
 }

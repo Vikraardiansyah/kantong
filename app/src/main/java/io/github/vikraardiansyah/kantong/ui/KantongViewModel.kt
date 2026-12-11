@@ -2,6 +2,7 @@ package io.github.vikraardiansyah.kantong.ui
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import io.github.vikraardiansyah.kantong.Category
 import io.github.vikraardiansyah.kantong.Expense
 import io.github.vikraardiansyah.kantong.data.ExpenseRepository
 import io.github.vikraardiansyah.kantong.data.InMemoryExpenseRepository
@@ -28,8 +29,8 @@ class KantongViewModel(
         }
     }
 
-    fun add(name: String, category: String, amount: Long) {
-        val isValid = name.isNotBlank() && category.isNotBlank() && amount > 0
+    fun add(name: String, category: Category, amount: Long) {
+        val isValid = name.isNotBlank() && amount > 0
         if (isValid) {
             repo.add(name, category, amount)
             _state.update { s -> s.copy(expenses = repo.getAll()) }

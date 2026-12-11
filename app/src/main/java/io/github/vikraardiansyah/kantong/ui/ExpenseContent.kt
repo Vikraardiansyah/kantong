@@ -8,6 +8,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
+import io.github.vikraardiansyah.kantong.Category
 import io.github.vikraardiansyah.kantong.Expense
 import io.github.vikraardiansyah.kantong.ui.theme.KantongTheme
 
@@ -36,13 +37,13 @@ fun ExpenseContent(
 @Preview(showBackground = true)
 @Composable
 private fun ExpenseContentLoadingPreview() {
-    val expenses = (1..5).map { Expense(it, "item $it", "category $it", it.toLong() * 10000) }
+    val expenses = (1..5).map { Expense(it, "item $it", Category.FOOD, it.toLong() * 10000) }
     KantongTheme { ExpenseContent(expenses = expenses, isLoading = true, {}) }
 }
 
 @Preview(showBackground = true)
 @Composable
 private fun ExpenseContentPreview() {
-    val expenses = (1..5).map { Expense(it, "item $it", "category $it", it.toLong() * 10000) }
+    val expenses = (1..5).map { Expense(it, "item $it", Category.FOOD, it.toLong() * 10000) }
     KantongTheme { ExpenseContent(expenses = expenses, isLoading = false, {}) }
 }
