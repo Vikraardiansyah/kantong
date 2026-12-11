@@ -25,51 +25,34 @@ object SummaryRoute
 
 @Composable
 fun KantongNavHost(
-    modifier: Modifier = Modifier,
-    viewModel: KantongViewModel = viewModel()
+    modifier: Modifier = Modifier, viewModel: KantongViewModel = viewModel()
 ) {
     val navController = rememberNavController()
     val state by viewModel.state.collectAsStateWithLifecycle()
 
     NavHost(
-        navController = navController,
-        startDestination = ListRoute,
-        modifier = modifier
+        navController = navController, startDestination = ListRoute, modifier = modifier
     ) {
         composable<ListRoute> {
-            Column {
-                Button(onClick = dropUnlessResumed { navController.navigate(AddRoute) }) {
-                    Text("Add")
-                }
-                Button(onClick = dropUnlessResumed { navController.navigate(SummaryRoute) }) {
-                    Text("Summary")
-                }
-                ExpenseContent(
-                    expenses = state.expenses,
-                    isLoading = state.isLoading,
-                    onDelete = { id -> viewModel.delete(id) },
-                )
-            }
+            ExpenseListScreen(
+                expenses = state.expenses,
+                isLoading = state.isLoading,
+                onDelete = { id -> viewModel.delete(id) },
+                onAddClick = dropUnlessResumed { navController.navigate(AddRoute) },
+                onSummaryClick = dropUnlessResumed { navController.navigate(SummaryRoute) })
         }
         composable<AddRoute> {
             val goBack = dropUnlessResumed { navController.popBackStack() }
-            Column {
-                AddExpenseForm(onSave = { name, category, amount ->
+            AddExpenseScreen(
+                onSave = { name, category, amount ->
                     viewModel.add(name, category, amount)
                     goBack()
-                })
-                Button(onClick = goBack) {
-                    Text("Back")
-                }
-            }
+                }, onBack = goBack
+            )
         }
         composable<SummaryRoute> {
-            Column {
-                Text("Summary")
-                Button(onClick = dropUnlessResumed { navController.popBackStack() }) {
-                    Text("Back")
-                }
-            }
+            val goBack = dropUnlessResumed { navController.popBackStack() }
+            SummaryScreen(onBack = goBack)
         }
     }
 }
