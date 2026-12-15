@@ -51,8 +51,9 @@ fun KantongNavHost(
             )
         }
         composable<SummaryRoute> {
+            val summary by viewModel.summary.collectAsStateWithLifecycle()
             val goBack = dropUnlessResumed { navController.popBackStack() }
-            SummaryScreen(onBack = goBack)
+            SummaryScreen(totals = summary, onBack = goBack)
         }
     }
 }
