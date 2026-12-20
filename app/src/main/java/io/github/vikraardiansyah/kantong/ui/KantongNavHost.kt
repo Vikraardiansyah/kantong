@@ -37,9 +37,13 @@ fun KantongNavHost(
             ExpenseListScreen(
                 expenses = state.expenses,
                 isLoading = state.isLoading,
+                month = state.month,
                 onDelete = { id -> viewModel.delete(id) },
                 onAddClick = dropUnlessResumed { navController.navigate(AddRoute) },
-                onSummaryClick = dropUnlessResumed { navController.navigate(SummaryRoute) })
+                onSummaryClick = dropUnlessResumed { navController.navigate(SummaryRoute) },
+                onPreviousMonth = { viewModel.previousMonth() },
+                onNextMonth = { viewModel.nextMonth() }
+            )
         }
         composable<AddRoute> {
             val goBack = dropUnlessResumed { navController.popBackStack() }
@@ -53,7 +57,13 @@ fun KantongNavHost(
         composable<SummaryRoute> {
             val summary by viewModel.summary.collectAsStateWithLifecycle()
             val goBack = dropUnlessResumed { navController.popBackStack() }
-            SummaryScreen(totals = summary, onBack = goBack)
+            SummaryScreen(
+                totals = summary,
+                onBack = goBack,
+                month = state.month,
+                onPreviousMonth = { viewModel.previousMonth() },
+                onNextMonth = { viewModel.nextMonth() }
+            )
         }
     }
 }

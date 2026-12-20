@@ -13,33 +13,48 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import java.time.LocalDate
+import java.time.YearMonth
 import kotlin.time.Duration.Companion.milliseconds
 
-data class KantongUiState(val expenses: List<Expense> = emptyList(), val isLoading: Boolean = true)
+data class KantongUiState(
+    val expenses: List<Expense> = emptyList(),
+    val isLoading: Boolean = true,
+    val month: YearMonth = YearMonth.now()
+)
+
+private fun LocalDate.toYearMonth(): YearMonth = YearMonth.from(this)
 
 class KantongViewModel(
     private val repo: ExpenseRepository = InMemoryExpenseRepository(),
 ) : ViewModel() {
     private val isLoading = MutableStateFlow(true)
+    private val selectedMonth = MutableStateFlow(YearMonth.now())
     val state: StateFlow<KantongUiState> =
-        combine(repo.getAll(), isLoading) { expenses, loading ->
-            KantongUiState(expenses = expenses, isLoading = loading)
+        combine(repo.getAll(), isLoading, selectedMonth) { expenses, loading, month ->
+            KantongUiState(
+                expenses = expenses.filter { it.date.toYearMonth() == month },
+                isLoading = loading,
+                month = month
+            )
         }.stateIn(
             scope = viewModelScope,
             started = SharingStarted.WhileSubscribed(5_000),
             initialValue = KantongUiState(),
         )
 
-    val summary: StateFlow<Map<Category, Long>> = repo.getAll()
-        .map { expenses ->
-            expenses.groupBy { it.category }.mapValues { (_, items) -> items.sumOf { it.amount } }
+    val summary: StateFlow<Map<Category, Long>> =
+        combine(repo.getAll(), selectedMonth) { expenses, month ->
+            expenses.filter { it.date.toYearMonth() == month }.groupBy { it.category }
+                .mapValues { (_, items) -> items.sumOf { it.amount } }
         }
-        .stateIn(
-            scope = viewModelScope,
-            started = SharingStarted.WhileSubscribed(5_000),
-            initialValue = emptyMap(),
-        )
+            .stateIn(
+                scope = viewModelScope,
+                started = SharingStarted.WhileSubscribed(5_000),
+                initialValue = emptyMap(),
+            )
 
     init {
         viewModelScope.launch {
@@ -53,6 +68,14 @@ class KantongViewModel(
         if (isValid) {
             repo.add(name, category, amount)
         }
+    }
+
+    fun previousMonth() {
+        selectedMonth.update { m -> m.minusMonths(1) }
+    }
+
+    fun nextMonth() {
+        selectedMonth.update { m -> m.plusMonths(1) }
     }
 
     fun delete(id: Int) {

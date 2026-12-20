@@ -24,12 +24,16 @@ import io.github.vikraardiansyah.kantong.Category
 import io.github.vikraardiansyah.kantong.Expense
 import io.github.vikraardiansyah.kantong.toRupiah
 import io.github.vikraardiansyah.kantong.ui.theme.KantongTheme
+import java.time.YearMonth
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun SummaryScreen(
     totals: Map<Category, Long>,
+    month: YearMonth,
     onBack: () -> Unit,
+    onPreviousMonth: () -> Unit,
+    onNextMonth: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     Scaffold(
@@ -45,8 +49,9 @@ fun SummaryScreen(
                 .padding(innerPadding)
                 .padding(horizontal = 16.dp)
         ) {
+            MonthSelector(month = month, onPrevious = onPreviousMonth, onNext = onNextMonth)
             if (totals.isEmpty()) {
-                Text("No expenses yet")
+                Text("No expenses this month")
             } else {
                 totals.forEach { (category, amount) ->
                     SummaryRow(label = category.label, amount = amount)
@@ -100,6 +105,6 @@ private fun SummaryScreenPreview() {
     val totals =
         expenses.groupBy { it.category }.mapValues { (_, items) -> items.sumOf { it.amount } }
     KantongTheme {
-        SummaryScreen(totals = totals, onBack = {})
+        SummaryScreen(totals, YearMonth.now(), {}, {}, {})
     }
 }

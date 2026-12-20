@@ -6,10 +6,17 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
+import java.time.LocalDate
 
 class InMemoryExpenseRepository : ExpenseRepository {
-    private val _expenses = MutableStateFlow<List<Expense>>(emptyList())
-    private var nextId = 0
+    private val _expenses = MutableStateFlow<List<Expense>>(
+        listOf(
+            Expense(0, "Nasi goreng", Category.FOOD, 25_000, LocalDate.now().minusMonths(1)),
+            Expense(1, "Nasi padang", Category.FOOD, 35_000, LocalDate.now()),
+            Expense(2, "Train", Category.TRANSPORT, 5_000, LocalDate.now().plusMonths(1)),
+        )
+    )
+    private var nextId = _expenses.value.maxOf { it.id } + 1
 
     override fun getAll(): Flow<List<Expense>> = _expenses.asStateFlow()
 
