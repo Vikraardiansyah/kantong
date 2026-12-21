@@ -8,6 +8,8 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.SnackbarHost
+import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
@@ -26,6 +28,7 @@ fun ExpenseListScreen(
     expenses: List<Expense>,
     isLoading: Boolean,
     month: YearMonth,
+    snackbarHostState: SnackbarHostState,
     onDelete: (Int) -> Unit,
     onAddClick: () -> Unit,
     onSummaryClick: () -> Unit,
@@ -46,6 +49,7 @@ fun ExpenseListScreen(
                 Icon(Icons.Default.Add, contentDescription = "Add expense")
             }
         },
+        snackbarHost = { SnackbarHost(snackbarHostState) }
     ) { innerPadding ->
         Column(modifier = Modifier.padding(innerPadding)) {
             MonthSelector(
@@ -71,6 +75,6 @@ private fun ExpenseListScreenPreview() {
             Expense(1, "Nasi padang", Category.FOOD, 35_000, LocalDate.now()),
             Expense(2, "Train", Category.TRANSPORT, 5_000, LocalDate.now().plusMonths(1)),
         )
-        ExpenseListScreen(sample, false, YearMonth.now(), {}, {}, {}, {}, {})
+        ExpenseListScreen(sample, false, YearMonth.now(), SnackbarHostState(), {}, {}, {}, {}, {})
     }
 }

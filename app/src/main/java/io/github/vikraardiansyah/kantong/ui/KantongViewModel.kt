@@ -6,12 +6,14 @@ import io.github.vikraardiansyah.kantong.Category
 import io.github.vikraardiansyah.kantong.Expense
 import io.github.vikraardiansyah.kantong.data.ExpenseRepository
 import io.github.vikraardiansyah.kantong.data.InMemoryExpenseRepository
+import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
-import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
@@ -56,6 +58,9 @@ class KantongViewModel(
                 initialValue = emptyMap(),
             )
 
+    private val _events = Channel<String>()
+    val events: Flow<String> = _events.receiveAsFlow()
+
     init {
         viewModelScope.launch {
             delay(1000.milliseconds)
@@ -80,5 +85,8 @@ class KantongViewModel(
 
     fun delete(id: Int) {
         repo.delete(id)
+        viewModelScope.launch {
+            _events.send("Expense deleted")
+        }
     }
 }

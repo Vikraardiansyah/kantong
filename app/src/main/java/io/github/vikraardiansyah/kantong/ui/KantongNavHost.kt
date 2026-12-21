@@ -2,9 +2,12 @@ package io.github.vikraardiansyah.kantong.ui
 
 import androidx.compose.foundation.layout.Column
 import androidx.compose.material3.Button
+import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.compose.dropUnlessResumed
@@ -34,10 +37,17 @@ fun KantongNavHost(
         navController = navController, startDestination = ListRoute, modifier = modifier
     ) {
         composable<ListRoute> {
+            val snackbarHostState = remember { SnackbarHostState() }
+            LaunchedEffect(Unit) {
+                viewModel.events.collect { message ->
+                    snackbarHostState.showSnackbar(message)
+                }
+            }
             ExpenseListScreen(
                 expenses = state.expenses,
                 isLoading = state.isLoading,
                 month = state.month,
+                snackbarHostState = snackbarHostState,
                 onDelete = { id -> viewModel.delete(id) },
                 onAddClick = dropUnlessResumed { navController.navigate(AddRoute) },
                 onSummaryClick = dropUnlessResumed { navController.navigate(SummaryRoute) },
