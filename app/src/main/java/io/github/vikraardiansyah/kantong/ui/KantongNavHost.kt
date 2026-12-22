@@ -28,7 +28,7 @@ object SummaryRoute
 
 @Composable
 fun KantongNavHost(
-    modifier: Modifier = Modifier, viewModel: KantongViewModel = viewModel()
+    modifier: Modifier = Modifier, viewModel: KantongViewModel = viewModel(factory = AppViewModelProvider.Factory)
 ) {
     val navController = rememberNavController()
     val state by viewModel.state.collectAsStateWithLifecycle()
