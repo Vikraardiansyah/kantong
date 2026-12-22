@@ -2,10 +2,10 @@ package io.github.vikraardiansyah.kantong.ui
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import dagger.hilt.android.lifecycle.HiltViewModel
 import io.github.vikraardiansyah.kantong.Category
 import io.github.vikraardiansyah.kantong.Expense
 import io.github.vikraardiansyah.kantong.data.ExpenseRepository
-import io.github.vikraardiansyah.kantong.data.InMemoryExpenseRepository
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
@@ -19,6 +19,7 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import java.time.LocalDate
 import java.time.YearMonth
+import javax.inject.Inject
 import kotlin.time.Duration.Companion.milliseconds
 
 data class KantongUiState(
@@ -29,8 +30,9 @@ data class KantongUiState(
 
 private fun LocalDate.toYearMonth(): YearMonth = YearMonth.from(this)
 
-class KantongViewModel(
-    private val repo: ExpenseRepository = InMemoryExpenseRepository(),
+@HiltViewModel
+class KantongViewModel @Inject constructor(
+    private val repo: ExpenseRepository
 ) : ViewModel() {
     private val isLoading = MutableStateFlow(true)
     private val selectedMonth = MutableStateFlow(YearMonth.now())

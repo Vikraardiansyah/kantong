@@ -5,8 +5,9 @@ import io.github.vikraardiansyah.kantong.Expense
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 import java.time.LocalDate
+import javax.inject.Inject
 
-class RoomExpenseRepository(private val dao: ExpenseDao) : ExpenseRepository {
+class RoomExpenseRepository @Inject constructor(private val dao: ExpenseDao) : ExpenseRepository {
 
     override fun getAll(): Flow<List<Expense>> =
         dao.getAll().map { entities -> entities.map { it.toDomain() } }
