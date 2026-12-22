@@ -71,7 +71,9 @@ class KantongViewModel(
     fun add(name: String, category: Category, amount: Long) {
         val isValid = name.isNotBlank() && amount > 0
         if (isValid) {
-            repo.add(name, category, amount)
+            viewModelScope.launch {
+                repo.add(name, category, amount)
+            }
         }
     }
 
@@ -84,8 +86,8 @@ class KantongViewModel(
     }
 
     fun delete(id: Int) {
-        repo.delete(id)
         viewModelScope.launch {
+            repo.delete(id)
             _events.send("Expense deleted")
         }
     }

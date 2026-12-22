@@ -20,12 +20,12 @@ class InMemoryExpenseRepository : ExpenseRepository {
 
     override fun getAll(): Flow<List<Expense>> = _expenses.asStateFlow()
 
-    override fun add(name: String, category: Category, amount: Long) {
+    override suspend fun add(name: String, category: Category, amount: Long) {
         _expenses.update { e -> e + Expense(nextId, name, category, amount) }
         nextId++
     }
 
-    override fun delete(id: Int) {
+    override suspend fun delete(id: Int) {
         _expenses.update { e -> e.filter { it.id != id } }
     }
 }

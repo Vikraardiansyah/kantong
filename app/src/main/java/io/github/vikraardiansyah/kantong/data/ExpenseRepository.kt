@@ -6,6 +6,6 @@ import kotlinx.coroutines.flow.Flow
 
 interface ExpenseRepository {
     fun getAll(): Flow<List<Expense>>
-    fun add(name: String, category: Category, amount: Long)
-    fun delete(id: Int)
+    suspend fun add(name: String, category: Category, amount: Long)
+    suspend fun delete(id: Int)
 }
