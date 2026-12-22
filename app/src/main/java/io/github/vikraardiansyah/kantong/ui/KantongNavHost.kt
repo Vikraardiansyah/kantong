@@ -12,6 +12,9 @@ import androidx.lifecycle.compose.dropUnlessResumed
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
+import io.github.vikraardiansyah.kantong.ui.add.AddExpenseScreen
+import io.github.vikraardiansyah.kantong.ui.list.ExpenseListScreen
+import io.github.vikraardiansyah.kantong.ui.summary.SummaryScreen
 import kotlinx.serialization.Serializable
 
 @Serializable

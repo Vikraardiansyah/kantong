@@ -1,9 +1,9 @@
-package io.github.vikraardiansyah.kantong.data
+package io.github.vikraardiansyah.kantong.data.local
 
 import androidx.room.Entity
 import androidx.room.PrimaryKey
-import io.github.vikraardiansyah.kantong.Category
-import io.github.vikraardiansyah.kantong.Expense
+import io.github.vikraardiansyah.kantong.data.Category
+import io.github.vikraardiansyah.kantong.data.Expense
 import java.time.LocalDate
 
 @Entity(tableName = "expenses")

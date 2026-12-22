@@ -1,4 +1,4 @@
-package io.github.vikraardiansyah.kantong.data
+package io.github.vikraardiansyah.kantong.data.local
 
 import androidx.room.Dao
 import androidx.room.Insert

@@ -1,5 +1,6 @@
 package io.github.vikraardiansyah.kantong
 
+import io.github.vikraardiansyah.kantong.ui.toRupiah
 import org.junit.Test
 
 import org.junit.Assert.*

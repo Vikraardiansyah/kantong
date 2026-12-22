@@ -1,4 +1,4 @@
-package io.github.vikraardiansyah.kantong.ui
+package io.github.vikraardiansyah.kantong.ui.add
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -17,7 +17,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import io.github.vikraardiansyah.kantong.Category
+import io.github.vikraardiansyah.kantong.data.Category
 import io.github.vikraardiansyah.kantong.ui.theme.KantongTheme
 
 @Composable

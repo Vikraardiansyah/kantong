@@ -1,4 +1,4 @@
-package io.github.vikraardiansyah.kantong
+package io.github.vikraardiansyah.kantong.data
 
 import java.time.LocalDate
 

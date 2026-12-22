@@ -8,9 +8,9 @@ import dagger.Provides
 import dagger.hilt.InstallIn
 import dagger.hilt.android.qualifiers.ApplicationContext
 import dagger.hilt.components.SingletonComponent
-import io.github.vikraardiansyah.kantong.data.ExpenseDao
+import io.github.vikraardiansyah.kantong.data.local.ExpenseDao
 import io.github.vikraardiansyah.kantong.data.ExpenseRepository
-import io.github.vikraardiansyah.kantong.data.KantongDatabase
+import io.github.vikraardiansyah.kantong.data.local.KantongDatabase
 import io.github.vikraardiansyah.kantong.data.RoomExpenseRepository
 import javax.inject.Singleton
 

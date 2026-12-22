@@ -1,6 +1,5 @@
-package io.github.vikraardiansyah.kantong.ui
+package io.github.vikraardiansyah.kantong.ui.add
 
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
@@ -13,7 +12,7 @@ import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import io.github.vikraardiansyah.kantong.Category
+import io.github.vikraardiansyah.kantong.data.Category
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable

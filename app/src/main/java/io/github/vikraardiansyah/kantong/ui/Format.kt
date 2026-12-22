@@ -1,4 +1,4 @@
-package io.github.vikraardiansyah.kantong
+package io.github.vikraardiansyah.kantong.ui
 
 fun Long.toRupiah(): String = "Rp${
     toString()

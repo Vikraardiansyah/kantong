@@ -1,4 +1,4 @@
-package io.github.vikraardiansyah.kantong
+package io.github.vikraardiansyah.kantong.data
 
 enum class Category(val label: String) {
     FOOD("Food"),

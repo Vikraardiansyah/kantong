@@ -3,8 +3,8 @@ package io.github.vikraardiansyah.kantong.ui
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
-import io.github.vikraardiansyah.kantong.Category
-import io.github.vikraardiansyah.kantong.Expense
+import io.github.vikraardiansyah.kantong.data.Category
+import io.github.vikraardiansyah.kantong.data.Expense
 import io.github.vikraardiansyah.kantong.data.ExpenseRepository
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.delay

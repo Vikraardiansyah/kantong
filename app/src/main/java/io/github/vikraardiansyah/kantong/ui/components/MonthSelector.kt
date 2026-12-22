@@ -1,4 +1,4 @@
-package io.github.vikraardiansyah.kantong.ui
+package io.github.vikraardiansyah.kantong.ui.components
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
